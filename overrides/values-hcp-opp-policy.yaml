@@ -1,0 +1,5 @@
+---
+# ROSA HCP rejects guest-cluster updates to Proxy/cluster. The s3Ssl Job and
+# ACM policies require that update; Ramen's separate S3 CA injector stays on.
+s3Ssl:
+  enabled: false
