@@ -5,6 +5,11 @@ storageSystem:
     nodeJobLabelSelector: 'node-role.kubernetes.io/worker=,!submariner.io/gateway,!node-role.kubernetes.io/infra'
     useSpecificNodes: false
 
+# ROSA HCP does not expose MachineConfigPools, so the chart's MCP wait Job
+# fails before Argo CD can create the StorageCluster.
+waitForMcp:
+  enabled: false
+
 objectStorage:
   enable: true
 
