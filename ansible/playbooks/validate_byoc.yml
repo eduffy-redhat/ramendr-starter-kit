@@ -21,6 +21,7 @@
     - name: Check byoc if we need to
       block:
         - name: Set facts for dr clusters backend
+          no_log: true
           ansible.builtin.set_fact:
             clusters:
               primary_cluster: "{{ secrets_results.parsed_secrets['ocp-primary_cluster_kubeconfig'].fields.kubeconfig }}"
@@ -44,12 +45,11 @@
 
         - name: Check that both DR clusters are reachable
           kubernetes.core.k8s_cluster_info:
-            kubeconfig: "{{ kubeconfigs_tempfolder.path }}/{{ cluster.key }}"
+            kubeconfig: "{{ kubeconfigs_tempfolder.path }}/{{ cluster }}"
           register: api_status
           loop_control:
             loop_var: cluster
-            label: "{{ cluster.key }}"
-          loop: "{{ clusters | dict2items }}"
+          loop: "{{ clusters.keys() | list }}"
 
         - name: Hub cluster version
           kubernetes.core.k8s_info:
@@ -80,7 +80,7 @@
             secondary_cluster_version: "{{ secondary_clusterversion_raw.resources[0].status.desired.version.split('.')[:2] | join('.') }}"
             hub_cluster_version: "{{ hub_clusterversion_raw.resources[0].status.desired.version.split('.')[:2] | join('.') }}"
 
-        - name: Validate BYOC DR Clusters have the same minor version between 4.18 and 4.20
+        - name: Validate BYOC DR Clusters have the same minor version at 4.18 or newer
           ansible.builtin.assert:
             that:
               - hub_cluster_version is ansible.builtin.version("4.18", ">=")
