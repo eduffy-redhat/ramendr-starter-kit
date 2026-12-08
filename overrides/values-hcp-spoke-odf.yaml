@@ -1,0 +1,5 @@
+---
+# This HCP test has exactly three workers, including one Submariner gateway.
+storageSystem:
+  inventory:
+    nodeJobLabelSelector: 'node-role.kubernetes.io/worker=,!node-role.kubernetes.io/infra'
