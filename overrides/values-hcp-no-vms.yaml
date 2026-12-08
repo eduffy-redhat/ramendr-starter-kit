@@ -1,0 +1,4 @@
+---
+# Exercise the ODF Regional DR deployment on HCP without creating VM workloads.
+edgeGitopsVms:
+  enabled: false

@@ -31,11 +31,12 @@
             state: directory
           register: kubeconfigs_tempfolder
 
-        - name: Store pull secrets in tempfile
+        - name: Store kubeconfigs in tempfile
+          no_log: true
           ansible.builtin.copy:
             dest: "{{ kubeconfigs_tempfolder.path }}/{{ cluster.key }}"
             content: "{{ cluster.value }}"
-            mode: "0644"
+            mode: "0600"
           loop_control:
             loop_var: cluster
             label: "{{ cluster.key }}"
@@ -141,3 +142,9 @@
             fail_msg: |
               FATAL: BYOC DR Clusters have overlapping service networks:
               Primary: {{ primary_cluster_service_cidr }}, Secondary: {{ secondary_cluster_service_cidr }} HUB: {{ hub_cluster_service_cidr }}).
+      always:
+        - name: Remove temporary kubeconfigs
+          ansible.builtin.file:
+            path: "{{ kubeconfigs_tempfolder.path }}"
+            state: absent
+          when: kubeconfigs_tempfolder is defined and kubeconfigs_tempfolder.path is defined
