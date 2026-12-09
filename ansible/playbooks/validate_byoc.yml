@@ -18,6 +18,18 @@
         secrets_backing_store: "{{ secrets_backing_store | default('vault') }}"
       register: secrets_results
 
+    - name: Check BYOC kubeconfig inputs
+      ansible.builtin.assert:
+        that:
+          - lookup('ansible.builtin.env', 'KUBECONFIG') | length > 0
+          - lookup('ansible.builtin.env', 'VALUES_SECRET') | length > 0
+          - "'current-context:' in secrets_results.parsed_secrets.get('ocp-primary_cluster_kubeconfig', {}).get('fields', {}).get('kubeconfig', '')"
+          - "'current-context:' in secrets_results.parsed_secrets.get('ocp-secondary_cluster_kubeconfig', {}).get('fields', {}).get('kubeconfig', '')"
+        fail_msg: >-
+          BYOC kubeconfig inputs are missing or invalid. Source
+          scripts/use-hcp-v2-clusters.sh in this shell, then rerun install-byoc.
+        quiet: true
+
     - name: Check byoc if we need to
       block:
         - name: Set facts for dr clusters backend

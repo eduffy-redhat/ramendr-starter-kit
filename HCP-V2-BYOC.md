@@ -4,8 +4,10 @@ This branch targets `eduffy-hcp-v2-hub`, `eduffy-hcp-v2-primary`, and
 `eduffy-hcp-v2-secondary` in `us-west-2`. All three run OpenShift 4.22.24.
 
 From this checkout, source `scripts/use-hcp-v2-clusters.sh` to select the hub
-kubeconfig for local commands and the pattern installer. The script also exports
-`HCP_V2_PRIMARY_KUBECONFIG` and `HCP_V2_SECONDARY_KUBECONFIG` for inspection.
+kubeconfig and this checkout's gitignored `values-secret.yaml` for the pattern
+installer. The secret loader does not search the checkout's `values-secret.yaml`
+without `VALUES_SECRET`. The script also exports `HCP_V2_PRIMARY_KUBECONFIG`
+and `HCP_V2_SECONDARY_KUBECONFIG` for inspection.
 
 The local, gitignored `values-secret.yaml` must point its
 `ocp-primary_cluster_kubeconfig` and `ocp-secondary_cluster_kubeconfig` paths to
