@@ -9,6 +9,12 @@ installer. The secret loader does not search the checkout's `values-secret.yaml`
 without `VALUES_SECRET`. The script also exports `HCP_V2_PRIMARY_KUBECONFIG`
 and `HCP_V2_SECONDARY_KUBECONFIG` for inspection.
 
+For installation, run `./scripts/install-hcp-v2.sh --precheck` first, then
+`./scripts/install-hcp-v2.sh`. The wrapper sources the kubeconfig and secrets
+paths in the same process before invoking `pattern.sh`, so it cannot inherit an
+old `KUBECONFIG` value from an earlier terminal session. Logs stream directly
+to the terminal.
+
 The local, gitignored `values-secret.yaml` must point its
 `ocp-primary_cluster_kubeconfig` and `ocp-secondary_cluster_kubeconfig` paths to
 the primary and secondary kubeconfig files in the sibling

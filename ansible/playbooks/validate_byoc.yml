@@ -30,6 +30,23 @@
           scripts/use-hcp-v2-clusters.sh in this shell, then rerun install-byoc.
         quiet: true
 
+    - name: Check hub kubeconfig path in the utility container
+      ansible.builtin.stat:
+        path: "{{ lookup('ansible.builtin.env', 'KUBECONFIG') }}"
+      register: hub_kubeconfig_file
+
+    - name: Require readable hub kubeconfig
+      ansible.builtin.assert:
+        that:
+          - hub_kubeconfig_file.stat.exists
+          - hub_kubeconfig_file.stat.isreg | default(false)
+          - hub_kubeconfig_file.stat.readable | default(false)
+        fail_msg: >-
+          The hub kubeconfig is not readable inside the utility container at
+          {{ lookup('ansible.builtin.env', 'KUBECONFIG') }}. Run
+          scripts/install-hcp-v2.sh so paths are set in the same process.
+        quiet: true
+
     - name: Check byoc if we need to
       block:
         - name: Set facts for dr clusters backend
