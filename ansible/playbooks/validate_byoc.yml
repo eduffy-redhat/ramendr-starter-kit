@@ -65,6 +65,7 @@
 
         - name: Hub cluster version
           kubernetes.core.k8s_info:
+            kubeconfig: "{{ lookup('ansible.builtin.env', 'KUBECONFIG') }}"
             api: config.openshift.io/v1
             kind: ClusterVersion
             name: version
@@ -105,6 +106,7 @@
 
         - name: Hub cluster network
           kubernetes.core.k8s_info:
+            kubeconfig: "{{ lookup('ansible.builtin.env', 'KUBECONFIG') }}"
             api: config.openshift.io/v1
             kind: Network
             name: cluster
