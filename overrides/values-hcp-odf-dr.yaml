@@ -1,0 +1,4 @@
+---
+# ROSA HCP owns Proxy/cluster and names the managed user CA ConfigMap per cluster.
+odfDrPrerequisites:
+  caMaterialMode: rosa-managed

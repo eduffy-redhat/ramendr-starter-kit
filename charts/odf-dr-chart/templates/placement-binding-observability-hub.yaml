@@ -1,0 +1,21 @@
+{{- if ((.Values.odfSslCertificateExtractor | default dict).enabled | default false) }}
+apiVersion: policy.open-cluster-management.io/v1
+kind: PlacementBinding
+metadata:
+  name: binding-observability-storage-hub
+  namespace: open-cluster-management
+  labels:
+    app.kubernetes.io/name: observability
+    app.kubernetes.io/component: placement-binding
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-wave: "2"
+placementRef:
+  name: placement-observability-hub
+  kind: PlacementRule
+  apiGroup: apps.open-cluster-management.io
+subjects:
+- name: policy-observability-storage
+  kind: Policy
+  apiGroup: policy.open-cluster-management.io
+{{- end }}

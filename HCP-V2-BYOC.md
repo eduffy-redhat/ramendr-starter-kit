@@ -38,3 +38,11 @@ these private CAs test trust propagation; they do not establish that an S3
 endpoint needs additional trust. Recheck the actual S3 endpoints after ODF is
 installed. This script deliberately depends on the host's `rosa` CLI for the
 proof of concept and is not part of the dependency-free pattern installer.
+
+The `odf` variant uses the local `charts/odf-dr-chart` fork on this branch.
+Its prerequisites Job runs in `rosa-managed` CA mode: for each cluster it reads
+`Proxy/cluster.spec.trustedCA.name`, checks that referenced ConfigMap, and
+compares the CA bundle data across the three clusters. The classic fixed-name
+check remains the chart default. This removes the old check that expected one
+ConfigMap name on every ROSA HCP cluster. The chart change does not change the
+separate S3 CA injector or the known prerequisites Job retry behavior.

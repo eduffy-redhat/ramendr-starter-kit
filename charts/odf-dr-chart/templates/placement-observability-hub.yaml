@@ -1,0 +1,23 @@
+{{- if ((.Values.odfSslCertificateExtractor | default dict).enabled | default false) }}
+apiVersion: apps.open-cluster-management.io/v1
+kind: PlacementRule
+metadata:
+  name: placement-observability-hub
+  namespace: open-cluster-management
+  labels:
+    app.kubernetes.io/name: observability
+    app.kubernetes.io/component: placement
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  clusterConditions:
+  - type: ManagedClusterConditionAvailable
+    status: "True"
+  clusterSelector:
+    matchExpressions:
+    - key: name
+      operator: In
+      values:
+      - local-cluster
+{{- end }}

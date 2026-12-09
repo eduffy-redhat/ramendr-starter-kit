@@ -1,0 +1,9 @@
+apiVersion: v2
+description: 'ODF-specific Regional DR chart: MirrorPeer, ODF prerequisites, and observability
+  ObjectBucketClaim/storage policy. Submariner and s3-ssl live in opp-policy-chart. '
+keywords:
+- odf
+- pattern
+- regionaldr
+name: odf-dr-chart
+version: 0.1.1-hcp.1
