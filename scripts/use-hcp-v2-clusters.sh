@@ -6,8 +6,9 @@ if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
     exit 1
 fi
 
-_hcp_v2_repo_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-_hcp_v2_kubeconfig_dir="$(cd -- "${_hcp_v2_repo_dir}/.." && pwd)/rosa-hcp-v2-kubeconfigs"
+_hcp_v2_script_path="$(realpath -- "${BASH_SOURCE[0]}")" || return 1
+_hcp_v2_repo_dir="$(dirname -- "$(dirname -- "${_hcp_v2_script_path}")")"
+_hcp_v2_kubeconfig_dir="$(cd -- "${_hcp_v2_repo_dir}/../rosa-hcp-v2-kubeconfigs" && pwd -P)" || return 1
 
 export KUBECONFIG="${_hcp_v2_kubeconfig_dir}/eduffy-hcp-v2-hub.kubeconfig"
 export HCP_V2_PRIMARY_KUBECONFIG="${_hcp_v2_kubeconfig_dir}/eduffy-hcp-v2-primary.kubeconfig"
@@ -21,4 +22,7 @@ for _hcp_v2_file in "$KUBECONFIG" "$HCP_V2_PRIMARY_KUBECONFIG" "$HCP_V2_SECONDAR
     fi
 done
 
-unset _hcp_v2_repo_dir _hcp_v2_kubeconfig_dir _hcp_v2_file
+printf 'HCP BYOC repo: %s\nHub kubeconfig: %s\nSecrets file: %s\n' \
+    "$_hcp_v2_repo_dir" "$KUBECONFIG" "$VALUES_SECRET"
+
+unset _hcp_v2_script_path _hcp_v2_repo_dir _hcp_v2_kubeconfig_dir _hcp_v2_file
