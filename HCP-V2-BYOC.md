@@ -44,5 +44,12 @@ Its prerequisites Job runs in `rosa-managed` CA mode: for each cluster it reads
 `Proxy/cluster.spec.trustedCA.name`, checks that referenced ConfigMap, and
 compares the CA bundle data across the three clusters. The classic fixed-name
 check remains the chart default. This removes the old check that expected one
-ConfigMap name on every ROSA HCP cluster. The chart change does not change the
-separate S3 CA injector or the known prerequisites Job retry behavior.
+ConfigMap name on every ROSA HCP cluster.
+
+The HCP-specific `opp-policy` override also disables the separate S3 CA
+injector Job and CronJob. Default `opp-policy-chart` values still enable the
+injector for other configurations. This branch selects that override because
+its hub and both spokes are HCP (`Infrastructure/cluster` reports control plane
+topology `External`). Revisit the injector if a later S3 endpoint uses a private
+CA that Ramen cannot use from its ROSA-provided process trust. The known
+prerequisites Job retry behavior is unchanged.

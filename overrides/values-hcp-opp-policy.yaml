@@ -1,5 +1,9 @@
 ---
-# ROSA HCP rejects guest-cluster updates to Proxy/cluster. The s3Ssl Job and
-# ACM policies require that update; Ramen's separate S3 CA injector stays on.
+# ROSA HCP owns Proxy/cluster trust and distributes the ROSA-managed CA bundle.
+# The s3Ssl Job and ACM policies try to write Proxy/cluster, so disable them.
+# The Ramen S3 injector waits for profiles that may not exist during install;
+# this HCP test uses the ROSA trust bundle and publicly signed ingress routes.
 s3Ssl:
+  enabled: false
+s3CaInjector:
   enabled: false
