@@ -104,8 +104,9 @@ clusterGroup:
       name: opp-policy
       namespace: openshift
       argoProject: opp
-      chart: opp-policy-chart
-      chartVersion: 0.1.*
+      path: charts/opp-policy-chart
+      repoURL: https://github.com/eduffy-redhat/ramendr-starter-kit.git
+      chartVersion: hcp-byoc-v2-clusters
       annotations:
         argocd.argoproj.io/sync-wave: "5"
       syncPolicy:

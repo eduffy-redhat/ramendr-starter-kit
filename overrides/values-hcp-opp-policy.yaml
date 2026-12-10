@@ -7,3 +7,9 @@ s3Ssl:
   enabled: false
 s3CaInjector:
   enabled: false
+
+# The spoke worker nodes are in private subnets. Their advertised public IPs
+# belong to NAT gateways, which cannot terminate the VXLAN tunnel. The two
+# spoke VPCs are peered, so Submariner uses the gateways' private IPs directly.
+submariner:
+  NATTEnable: false
